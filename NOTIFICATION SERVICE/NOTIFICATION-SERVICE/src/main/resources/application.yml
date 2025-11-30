@@ -1,0 +1,30 @@
+server:
+  port: 8140
+
+spring:
+  datasource:
+    url: ${NOTIF_DATASOURCE_URL:jdbc:mysql://localhost:3306/notification_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${NOTIF_DATASOURCE_USERNAME:root}
+    password: ${NOTIF_DATASOURCE_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update   # change to validate in prod
+    show-sql: false
+
+# Mail config - override with env vars in prod
+spring:
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:1025}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SPRING_MAIL_SMTP_AUTH:false}
+          starttls.enable: ${SPRING_MAIL_SMTP_STARTTLS:false}
+
+# Storage root for attachments (if notifications include attachments)
+notification:
+  storage:
+    root: ${NOTIF_STORAGE_ROOT:/var/data/careconnect/notifications}
